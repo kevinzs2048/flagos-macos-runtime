@@ -1,5 +1,7 @@
 # FlagOS macOS W4A8 Runtime
 
+**MiniCPM5-15B-A2.5B on M5 Pro** · [Install the RC3 runtime and run inference](README_MINICPM5_15B.md) · [Download the prebuilt release](https://github.com/kevinzs2048/flagos-macos-runtime/releases/tag/minicpm5-15b-m5pro-rc3)
+
 Native Apple M5 Pro Runtime for Qwen3.8-27B W4A8 G128 inference with the
 standard vLLM CLI. It packages the validated Python environment, vLLM 0.20.2,
 Triton CPU, FlagGems, vLLM-Plugin-FL, libtriton_jit and the required native
