@@ -74,3 +74,27 @@ Back in the first terminal, run the packaged benchmark. It warms up with one ful
 | llama.cpp, same December 3 comparison | 8 / 8 | 154.94 | 30.34 |
 
 The first row was measured from the extracted archive with its own Python environment and an initially empty JIT cache. The timed requests followed one full warmup, and each matched all 128 reference token IDs. The last two rows come from a separate same-machine comparison. Each engine received identical input IDs. PP512 is 512 divided by time to first token. TG128 is 127 divided by elapsed time between first and last output token. Both timers cover direct engine calls and exclude startup, tokenization and HTTP. llama.cpp used libllama at commit `8c447d583f57` with Metal disabled. The two engines use different weight formats. Thermals and background load affect results, especially the small decode difference. The measured scope is batch-one, short-context text inference.
+
+## December 4 packaging comparison
+
+On the same M5 Pro, we ran the published benchmark script twice, first through the unmodified RC1 launcher and then through the development environment. Each process loaded the same checkpoint, accepted the same input IDs, warmed up once and passed all 128 reference token checks in each of three timed requests.
+
+| Installation | PP512 (tokens/s) | TG128 (tokens/s) |
+|---|---:|---:|
+| Published RC1 archive | 234.19 | 29.24 |
+| Development environment | 236.71 | 25.26 |
+
+In a separate diagnostic pass with the development environment tested first, the three-request medians were 262.11 / 25.90 for development and 263.15 / 25.96 for RC1 after a 90-second idle interval. Torch and OpenMP used 16 prefill threads and 12 decode threads in both installations. The plugin, native matrix libraries and all 60 comparable Triton kernel assembly instruction streams matched. The profiler recorded identical invocation counts in all 43 prefill and 41 decode categories.
+
+The original 288.90 / 31.16 and 244.92 / 24.39 measurements came from different time windows. macOS storage accounting started between them and remained active during this retest. Its exact contribution to that historical difference was not measured in isolation. To measure packaging overhead on a given Mac, use the same benchmark script and checkpoint, alternate which installation runs first, keep warmup and cooling intervals consistent, and record concurrent CPU-intensive work.
+
+### Controlled filesystem activity
+
+In one warmed RC1 process we alternated eight identical requests, four with and four without two extra test-owned directory scans. The scans enumerated files under the private runtime's Torch and vLLM directories. Only the test scans were started and stopped. Every request generated the same 128 reference token IDs.
+
+| Additional test scans | PP512 (tokens/s) | TG128 (tokens/s) |
+|---|---:|---:|
+| Off | 239.86 | 25.93 |
+| On | 180.83 | 23.73 |
+
+The four paired TG128 changes with scans on were -8.0%, -8.4%, -8.1%, -8.7%. This intervention measures sensitivity to added filesystem activity on this host. It does not reconstruct the exact load of the macOS services during the earlier release test.
