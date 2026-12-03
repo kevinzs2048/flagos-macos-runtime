@@ -1,5 +1,7 @@
 # FlagOS macOS W4A8 Runtime
 
+**Qwen4-MoE W4A8 + Smooth on M5 Pro** · [Install RC1, serve a request and benchmark](README_QWEN4_MOE.md) · [Download the prebuilt runtime](https://github.com/kevinzs2048/flagos-macos-runtime/releases/tag/qwen4-moe-w4a8-m5pro-rc1)
+
 **MiniCPM5-15B-A2.5B on M5 Pro** · [Install the RC3 runtime and run inference](README_MINICPM5_15B.md) · [Download the prebuilt release](https://github.com/kevinzs2048/flagos-macos-runtime/releases/tag/minicpm5-15b-m5pro-rc3)
 
 Native Apple M5 Pro Runtime for Qwen3.8-27B W4A8 G128 inference with the
