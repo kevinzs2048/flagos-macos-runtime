@@ -1,0 +1,16 @@
+{
+  "release": "qwen4-moe-w4a8-m5pro-rc1",
+  "runtime_base": "minicpm5-15b-m5pro-rc4",
+  "packages": {
+    "FlagGems": {
+      "base_commit": "96029bf9aa168354d21dbf0c876d07b48a12a366",
+      "packaged_tree_sha256": "403f6f810d6404ee451edfd01519d72a62ed3d42d5a2eee86480e1bda8492dde"
+    },
+    "vllm-plugin-FL": {
+      "base_commit": "935356d77ee6304b887e26a99065d8354a747942",
+      "packaged_tree_sha256": "87af20e16b1bca9968f5cea043dc10cc2805859aa1d4779fd142751941f0d4b2"
+    }
+  },
+  "compiler_dist": "triton-3.7.2+gitbdada74a.dist-info",
+  "vllm_dist": "vllm-0.24.0+cpu.dist-info"
+}

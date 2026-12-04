@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd -P)
+if [ "$(uname -sm)" != "Darwin arm64" ] || [ "$(sysctl -n hw.model)" != "Mac17,9" ]; then
+  echo "This build targets the Apple M5 Pro (Mac17,9), native arm64." >&2
+  exit 1
+fi
+export PYTHONHOME="$root/python" PYTHONPATH="$root/python/lib/python3.11/site-packages" PYTHONNOUSERSITE=1
+export DYLD_LIBRARY_PATH="$root/lib:$root/python/lib:$PYTHONPATH/torch/lib"
+export FLAGGEMS_ARM_NATIVE_LIBRARY="$root/lib/libminicpm15_g32.dylib" TRITON_LOCAL_LIBOMP_PATH="$root"
+export VLLM_PLUGINS=fl FL_CPU_UNIPROC=1 VLLM_ENABLE_V1_MULTIPROCESSING=0
+export VLLM_CPU_OMP_THREADS_BIND=nobind OMP_NUM_THREADS=8 KMP_BLOCKTIME=1
+export FL_CPU_PREFILL_THREADS=16 FL_CPU_DECODE_THREADS=12 FLAGGEMS_VENDOR=arm FL_ARM_NATIVE=1
+export FL_QWEN4_ARM=1 FL_ARM_OPERATOR_BACKEND=raw TRITON_CPU_BACKEND=1 TRITON_BACKENDS_IN_TREE=1
+export TOKENIZERS_PARALLELISM=false HF_HUB_OFFLINE=1 VLLM_NO_USAGE_STATS=1
+cache=${FLAGOS_CACHE_DIR:-"$HOME/Library/Caches/FlagOS/qwen4-moe-w4a8-m5pro-rc1"}
+export TRITON_CACHE_DIR="$cache/triton" VLLM_CACHE_ROOT="$cache/vllm" TORCHINDUCTOR_CACHE_DIR="$cache/inductor"
+exec "$root/python/bin/python3.11" -s "$root/share/qwen4/run.py" "$@"

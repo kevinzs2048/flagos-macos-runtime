@@ -1,0 +1,73 @@
+{
+  "config.json": {
+    "bytes": 143042,
+    "sha256": "00be0a1650f67240a4d248f8b86cb4f75010e8c5d4dba3c119aa0e0275aed2ef"
+  },
+  "model.safetensors.index.json": {
+    "bytes": 13207000,
+    "sha256": "4e32826b5c7a2da5a7ffa28ea7ba8bb595c008d44860d7be98c5ec235554c632"
+  },
+  "input-smoothing.safetensors": {
+    "bytes": 2075480,
+    "sha256": "ea29715e58f657f6dfbbfebee2cd629c047d889cf963fcae64e57cb6d2771bec"
+  },
+  "tokenizer-compat/chat_template.jinja": {
+    "bytes": 11373,
+    "sha256": "50383841da44f207c2963a785171af043576cd160e905140878537cf72dd4e78"
+  },
+  "tokenizer-compat/merges.txt": {
+    "bytes": 3600846,
+    "sha256": "c816d8f77053cf52c4e3f7eca130460b3f6cc72c1eac31bb0251db38a86a75dd"
+  },
+  "tokenizer-compat/tokenizer.json": {
+    "bytes": 13305274,
+    "sha256": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e"
+  },
+  "tokenizer-compat/tokenizer_config.json": {
+    "bytes": 8313,
+    "sha256": "370f3e904d062c22c95d05e4e0d1249f5e7c7b7143efef594395d7166b4dc3f0"
+  },
+  "tokenizer-compat/vocab.json": {
+    "bytes": 6970804,
+    "sha256": "af00aa80af1c7596b813f6f4123ffc70791aeafcf903f66dc5506cf8d93b7b42"
+  },
+  "model-00001-of-00013.safetensors": {
+    "bytes": 2149182112
+  },
+  "model-00002-of-00013.safetensors": {
+    "bytes": 2148756272
+  },
+  "model-00003-of-00013.safetensors": {
+    "bytes": 2148925728
+  },
+  "model-00004-of-00013.safetensors": {
+    "bytes": 2148530768
+  },
+  "model-00005-of-00013.safetensors": {
+    "bytes": 2148851248
+  },
+  "model-00006-of-00013.safetensors": {
+    "bytes": 2149236192
+  },
+  "model-00007-of-00013.safetensors": {
+    "bytes": 2148917392
+  },
+  "model-00008-of-00013.safetensors": {
+    "bytes": 2140007400
+  },
+  "model-00009-of-00013.safetensors": {
+    "bytes": 2148851528
+  },
+  "model-00010-of-00013.safetensors": {
+    "bytes": 870428872
+  },
+  "model-00011-of-00013.safetensors": {
+    "bytes": 40960917696
+  },
+  "model-00012-of-00013.safetensors": {
+    "bytes": 2146647208
+  },
+  "model-00013-of-00013.safetensors": {
+    "bytes": 1553056896
+  }
+}
